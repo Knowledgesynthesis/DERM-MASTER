@@ -1,7 +1,7 @@
 {
-  "name": "obgyn-master",
+  "name": "derm-master",
   "version": "1.0.0",
-  "description": "Obstetrics and gynecology from preconception to menopause: interactive engines, generated tracings and cases, checked against primary sources.",
+  "description": "Interactive dermatology for newborns, children and adults, checked against primary sources.",
   "type": "module",
   "scripts": {
     "dev": "vite",

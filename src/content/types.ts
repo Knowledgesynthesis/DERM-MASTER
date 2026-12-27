@@ -17,7 +17,7 @@ export interface Fact {
   /** one to three short sentences or a compact list (lines starting "- ") */
   body: string;
   src: SourceId[];
-  /** marks practice that differs between guidelines, blood services or countries */
+  /** marks practice that differs between guidelines or countries */
   varies?: boolean;
   /** marks something that changed recently or is pending */
   updated?: string;
@@ -38,7 +38,7 @@ export interface Topic {
   traps: string[];
 }
 
-export type Pillar = 'prenatal' | 'early' | 'maternal' | 'fetal' | 'late' | 'labor' | 'postpartum' | 'contraception' | 'gyn' | 'hormones' | 'young' | 'cancer' | 'surgery';
+export type Pillar = 'basics' | 'rash' | 'acne' | 'children' | 'infection' | 'reaction' | 'hair' | 'systemic' | 'cancer' | 'urgent';
 
 export interface Question {
   id: string;

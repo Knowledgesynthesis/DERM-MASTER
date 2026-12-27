@@ -42,7 +42,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
           <Link to="/" className="flex shrink-0 items-center gap-2 font-bold">
             <img src="/icon.svg" alt="" className="h-7 w-7" />
-            <span>OB/GYN Master</span>
+            <span>Derm Master</span>
           </Link>
           <nav className="ml-2 hidden gap-0.5 lg:flex" aria-label="Main">
             {DESKTOP.map((n) => (
@@ -59,7 +59,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <UpdateBanner />
       <main id="main" className="mx-auto max-w-6xl px-4 py-6">{children}</main>
       <footer className="mx-auto max-w-6xl px-4 pb-8 pt-4 text-xs text-muted-foreground">
-        Checked against primary sources in December 2026. Guidelines, labels and screening intervals change: confirm them against the version your hospital uses.
+        Checked against primary sources in December 2026. Labels and guidelines change: confirm doses against the current version.
       </footer>
       <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t bg-background/95 backdrop-blur lg:hidden" aria-label="Main">
         {MOBILE.map((n) => (

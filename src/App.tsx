@@ -14,9 +14,8 @@ const Sources = lazy(() => import('@/pages/Sources'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
 const OLD: [string, string][] = [
-  ['/ectopic', '/learn/ectopic'], ['/preeclampsia', '/learn/bp-pregnancy'], ['/gdm', '/learn/gdm'], ['/placental', '/learn/previa-pas'],
-  ['/cholestasis', '/learn/icp-liver-skin'], ['/pph', '/learn/pph'], ['/loss', '/learn/preg-loss'], ['/labor', '/learn/labor-progress'],
-  ['/gyn-emergencies', '/learn/acute-pelvis'], ['/assessment', '/practice'], ['/glossary', '/flashcards'], ['/settings', '/sources'],
+  ['/sjs-ten', '/learn/sjs-ten'], ['/erythema-multiforme', '/learn/em-rime'], ['/blistering-disorders', '/learn/pemphigus'], ['/bullae', '/learn/pemphigus'], ['/erythema-nodosum', '/learn/granulomas-nodosum'],
+  ['/eczema-psoriasis', '/learn/psoriasis'], ['/melanoma', '/learn/melanoma'], ['/assessment', '/practice'], ['/glossary', '/flashcards'], ['/settings', '/sources'],
 ];
 
 export default function App() {

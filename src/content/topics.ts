@@ -2,22 +2,19 @@ import type { Pillar, Topic } from './types';
 import { DOMAINS } from './all';
 
 export const PILLARS: Record<Pillar, { name: string; blurb: string; hue: number }> = {
-  prenatal: { name: 'Prenatal care', blurb: 'How pregnancy changes the body, dating, the visit schedule, genetic screening, and drugs and exposures', hue: 330 },
-  early: { name: 'Early pregnancy', blurb: 'hCG and pregnancy of unknown location, ectopic pregnancy, pregnancy loss, abortion care and molar pregnancy', hue: 355 },
-  maternal: { name: 'Maternal disease', blurb: 'Hypertension and preeclampsia, diabetes, cholestasis, clots and hearts, thyroid, seizures, blood and infections', hue: 15 },
-  fetal: { name: 'The fetus', blurb: 'Growth and Doppler, nonstress test and biophysical profile, heart rate tracings, twins', hue: 205 },
-  late: { name: 'Preterm birth and hemorrhage', blurb: 'Preterm labor, ruptured membranes, steroids and timing, previa and accreta, abruption, postpartum hemorrhage', hue: 275 },
-  labor: { name: 'Labor and birth', blurb: 'The mechanism, the curve, induction, operative and cesarean birth, and the emergencies at delivery', hue: 185 },
-  postpartum: { name: 'After birth', blurb: 'The puerperium and breastfeeding, mood disorders, and the postpartum patient who is ill', hue: 150 },
-  contraception: { name: 'Contraception', blurb: 'Choosing, starting, missing and changing a method, long-acting methods, emergency contraception and sterilization', hue: 125 },
-  gyn: { name: 'Bleeding, pain and infection', blurb: 'The menstrual cycle, abnormal bleeding, fibroids, endometriosis, vaginitis, STIs, PID and torsion', hue: 0 },
-  hormones: { name: 'Hormones and fertility', blurb: 'Polycystic ovary syndrome, amenorrhea, infertility and menopause', hue: 40 },
-  young: { name: 'Children and adolescents', blurb: 'Puberty, uterine and vaginal anomalies, and gynecology from the newborn to the teenager', hue: 255 },
-  cancer: { name: 'Screening and cancer', blurb: 'Cervix, uterus, ovary and breast: who to screen, what the result means, how it is staged and treated', hue: 300 },
-  surgery: { name: 'Pelvic floor, surgery and well care', blurb: 'Prolapse and incontinence, the operations and their complications, and the well-woman visit', hue: 225 },
+  basics: { name: 'Reading and treating skin', blurb: 'How skin is built, the words for a rash, skin of every color, bedside tests, topical and systemic drugs, light and small surgery', hue: 24 },
+  urgent: { name: 'Emergencies', blurb: 'The sick patient with a rash, purpura with fever, necrotizing infection, toxic shock, burns and erythroderma', hue: 0 },
+  children: { name: 'Newborns, birthmarks and genes', blurb: 'The first weeks of life, diaper rash, hemangiomas and other marks, neurofibromatosis, epidermolysis bullosa, ichthyosis', hue: 330 },
+  infection: { name: 'Infections and infestations', blurb: 'Childhood exanthems, Kawasaki disease, bacteria, ticks and syphilis, herpes, warts, fungi, scabies and lice', hue: 95 },
+  rash: { name: 'Eczema and psoriasis', blurb: 'Atopic and contact dermatitis, hand and leg eczema, psoriasis, pityriasis rosea and lichen planus', hue: 12 },
+  reaction: { name: 'Drugs, hives and blisters', blurb: 'Drug eruptions from mild to deadly, erythema multiforme, urticaria, angioedema, pemphigus and pemphigoid', hue: 285 },
+  acne: { name: 'Acne and its relatives', blurb: 'Acne from newborn to adult, rosacea, perioral dermatitis and hidradenitis suppurativa', hue: 40 },
+  hair: { name: 'Hair, nails and pigment', blurb: 'Shedding, patchy and scarring hair loss, nails, vitiligo, dark marks and sun rashes', hue: 200 },
+  systemic: { name: 'Skin and the rest of the body', blurb: 'Lupus, dermatomyositis, scleroderma, granulomas, vasculitis, skin signs of internal disease, leg ulcers', hue: 255 },
+  cancer: { name: 'Moles and skin cancer', blurb: 'Moles, dermoscopy, melanoma from first look to treatment, basal and squamous cell cancer and the rare ones', hue: 220 },
 };
 
-export const PILLAR_ORDER: Pillar[] = ['prenatal', 'early', 'maternal', 'fetal', 'late', 'labor', 'postpartum', 'contraception', 'gyn', 'hormones', 'young', 'cancer', 'surgery'];
+export const PILLAR_ORDER: Pillar[] = ['basics', 'urgent', 'children', 'infection', 'rash', 'reaction', 'acne', 'hair', 'systemic', 'cancer'];
 
 /** Topics in teaching order: grouped by pillar, domain order within a pillar. */
 export const TOPICS: Topic[] = PILLAR_ORDER.flatMap((p) => DOMAINS.flatMap((d) => d.topics).filter((t) => t.pillar === p));

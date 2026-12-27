@@ -11,11 +11,11 @@ export default defineConfig({
       injectRegister: null, // registered in UpdateBanner via useRegisterSW
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'OB/GYN Master',
-        short_name: 'OB/GYN',
-        description: 'Obstetrics and gynecology from the first positive test to menopause, with interactive engines, generated tracings, cases and questions. Checked against primary sources.',
-        theme_color: '#a21b71',
-        background_color: '#1a0814',
+        name: 'Derm Master',
+        short_name: 'Derm',
+        description: 'Dermatology for newborns, children and adults: lesions on six skin tones, generated dermoscopy and microscopy, scores, drug planners, cases and questions. Checked against primary sources.',
+        theme_color: '#b4451f',
+        background_color: '#1a0d07',
         display: 'standalone',
         start_url: '/',
         icons: [

@@ -314,7 +314,7 @@ function SwellingSplit() {
       </div>
       <div className="mt-3 max-w-xl">
         <Plot h={150} x={[0, 96]} y={[0, 105]} xTicks={[0, 24, 48, 72, 96]} yTicks={[]} xLabel="hours from the first tingle" yLabel="swelling" title="Histamine swelling peaks in hours; bradykinin swelling peaks at 12 to 24 hours and lasts days">
-          {(sx, sy) => <g fill="none" strokeWidth={2.4}><path d={pathOf(xs.map((h) => [h, puff(h, 1, 2, 22)]), sx, sy)} stroke={RED} /><path d={pathOf(xs.map((h) => [h, puff(h, 1.3, 18, 84)]), sx, sy)} stroke={BLUE} strokeDasharray="6 3" /><line x1={sx(v.hours)} x2={sx(v.hours)} y1={sy(0)} y2={sy(105)} stroke="currentColor" strokeDasharray="2 3" /><g stroke="none" fontSize={10}><text x={sx(9)} y={sy(82)} fill={RED}>histamine</text><text x={sx(46)} y={sy(72)} fill={BLUE}>bradykinin</text></g></g>}
+          {(sx, sy) => <g fill="none" strokeWidth={2.4}><path d={pathOf(xs.map((h) => [h, puff(h, 1, 2, 22)]), sx, sy)} stroke={RED} /><path d={pathOf(xs.map((h) => [h, puff(h, 1.3, 18, 84)]), sx, sy)} stroke={BLUE} strokeDasharray="6 3" /><line x1={sx(v.hours)} x2={sx(v.hours)} y1={sy(0)} y2={sy(105)} stroke="currentColor" strokeDasharray="2 3" /><g stroke="none" fontSize={10}><text x={sx(9)} y={sy(82)} fill={RED} stroke="hsl(var(--card))" strokeWidth={3} paintOrder="stroke">histamine</text><text x={sx(46)} y={sy(72)} fill={BLUE}>bradykinin</text></g></g>}
         </Plot>
         <Note>Curves are drawn, not measured. Hereditary attacks peak at 12 to 24 hours and last 1 to 5 days.</Note>
       </div>
@@ -414,9 +414,8 @@ function Sheet({ tissue, a1, a3, off }: { tissue: Tissue; a1: number; a3: number
   const yOf = (l: number) => 42 + l * 21 - (l < cut && split !== 'none' ? gap : 0); const base = 42 + 6 * 21;
   const wedge = (k: 'd1' | 'd3', a: number, x: number, color: string) => g[k].map((v, l) => <g key={`${k}${l}`}><rect x={x - (v * 13) / 2} y={44 + l * 21} width={Math.max(0.6, v * 13)} height={17} fill={color} opacity={a > 0 ? 0.18 : 0.9} />{a > 0 && v > 0.05 && <path d={`M${x - 5},${48 + l * 21} l10,9 m0,-9 l-10,9`} stroke={RED} strokeWidth={1.3} />}</g>);
   return (
-    <div className={cn('min-w-0', off && 'opacity-40')}><svg viewBox="0 -12 156 208" className="h-auto w-full" role="img" aria-label={`${TISSUE[tissue]}: ${split === 'none' ? 'holds' : split === 'top' ? 'tears high, under the surface' : 'tears just above the basal layer'}`}>
+    <div className={cn('min-w-0', off && 'opacity-40')}><div className="truncate text-center text-xs font-semibold">{TISSUE[tissue].replace(' of this patient', '')}</div><svg viewBox="0 4 146 180" className="h-auto w-full" role="img" aria-label={`${TISSUE[tissue]}: ${split === 'none' ? 'holds' : split === 'top' ? 'tears high, under the surface' : 'tears just above the basal layer'}`}>
       <title>{`${TISSUE[tissue]}: ${split === 'none' ? 'holds' : split === 'top' ? 'high split' : 'low split'}`}</title>
-      <text x={48} y={-3} fontSize={9.5} textAnchor="middle" fill="currentColor" fontWeight={700}>{TISSUE[tissue].replace(' of this patient', '')}</text>
       {tissue !== 'mouth' && [0, 1, 2].map((i) => <path key={i} d={`M4,${yOf(0) - 3 - i * 3} q22,-3 44,0 t44,0`} stroke="#c9a08a" strokeWidth={1.6} fill="none" />)}
       {split !== 'none' && <rect x={4} y={yOf(cut) - gap + 1} width={88} height={gap - 2} rx={6} fill="hsl(45 85% 70% / .45)" stroke="hsl(35 60% 50%)" strokeWidth={0.6} />}
       {split !== 'none' && [18, 44, 70].map((x, i) => <g key={x}><circle cx={x} cy={yOf(cut) - 12 + (i % 2) * 4 - 2} r={6} fill="hsl(330 45% 78%)" stroke="hsl(330 40% 50%)" /><circle cx={x} cy={yOf(cut) - 12 + (i % 2) * 4 - 2} r={2.4} fill="hsl(290 35% 38%)" /></g>)}
@@ -425,9 +424,9 @@ function Sheet({ tissue, a1, a3, off }: { tissue: Tissue; a1: number; a3: number
           {c < 3 && <><rect x={x + 18.4} y={y + 3} width={3.2} height={clamp(g.d1[l] * (1 - a1) * 5.5, 0, 6)} fill={D1} /><rect x={x + 18.4} y={y + 10} width={3.2} height={clamp(g.d3[l] * (1 - a3) * 5.5, 0, 6)} fill={D3} /></>}</g>); }))}
       <path d={`M3,${base - 1} H93`} stroke="hsl(260 40% 45%)" strokeWidth={2} /><rect x={3} y={base} width={90} height={14} fill="hsl(350 60% 88%)" />
       {wedge('d1', a1, 110, D1)}{wedge('d3', a3, 132, D3)}
-      <text x={120} y={38} fontSize={11} textAnchor="end" fill={D1} fontWeight={700}>Dsg1</text><text x={123} y={38} fontSize={11} fill={D3} fontWeight={700}>Dsg3</text>
-      <text x={48} y={192} fontSize={9.5} textAnchor="middle" fill={off ? 'currentColor' : split === 'none' ? GREEN : RED} fontWeight={700}>{off ? 'not in this model' : split === 'none' ? 'holds' : split === 'top' ? 'tears high' : 'tears low'}</text>
+      <text x={110} y={38} fontSize={16} textAnchor="middle" fill={D1} fontWeight={700}>1</text><text x={132} y={38} fontSize={16} textAnchor="middle" fill={D3} fontWeight={700}>3</text>
       </svg>
+    <div className="text-center text-xs font-semibold" style={{ color: off ? undefined : split === 'none' ? GREEN : RED }}>{off ? 'not in this model' : split === 'none' ? 'holds' : split === 'top' ? 'tears high' : 'tears low'}</div>
     <div className="text-center text-xs text-muted-foreground">weakest {Math.min(...ad).toFixed(2)}, needs {HOLD}</div></div>
   );
 }
@@ -550,7 +549,7 @@ function PemphigusCare() {
         <div className="min-w-0 space-y-3">
           <ol className={cn('space-y-1.5 text-sm', stop && 'opacity-50')}>{plan.map((s) => <li key={s.date} className="flex gap-3 rounded-xl border p-2"><span className="w-24 shrink-0 font-semibold tabular-nums">{nice(s.date)}</span><span className="min-w-0"><b>{s.what}</b>{s.dose && <span style={{ color: RED }}> {s.dose}</span>}<span className="block text-xs text-muted-foreground">{s.note}</span></span></li>)}</ol>
           <Plot h={170} x={[0, 7]} y={[0, 145]} xTicks={[0, 1, 2, 3, 4, 5, 6]} yTicks={[0, 40, 80, 120]} xLabel="months" yLabel="prednisone, mg a day" title={`Prednisone from ${tp.start} mg a day to zero over ${tp.months} months`}>
-            {(sx, sy) => <g><path d={`${tp.steps.map((s, i) => `${i ? `H${sx(s.month).toFixed(1)} V${sy(s.mg).toFixed(1)}` : `M${sx(0).toFixed(1)},${sy(s.mg).toFixed(1)}`}`).join(' ')}`} fill="none" stroke={AMBER} strokeWidth={2.6} />{[0, 0.46].map((m) => <g key={m}><path d={`M${sx(m)},${sy(143)} V${sy(tp.start + 4)}`} stroke={RED} strokeDasharray="3 2" /><circle cx={sx(m)} cy={sy(140)} r={3.5} fill={RED} /></g>)}<text x={sx(0.6)} y={sy(134)} fontSize={9.5} fill={RED}>rituximab day 0 and 14</text><text x={sx(tp.months) - 4} y={sy(12)} fontSize={9.5} textAnchor="end" fill="currentColor">{`about ${(tp.total / 1000).toFixed(1)} g in all`}</text></g>}
+            {(sx, sy) => <g><path d={`${tp.steps.map((s, i) => `${i ? `H${sx(s.month).toFixed(1)} V${sy(s.mg).toFixed(1)}` : `M${sx(0).toFixed(1)},${sy(s.mg).toFixed(1)}`}`).join(' ')}`} fill="none" stroke={AMBER} strokeWidth={2.6} />{[0, 0.46].map((m) => <g key={m}><path d={`M${sx(m)},${sy(143)} V${sy(tp.start + 4)}`} stroke={RED} strokeDasharray="3 2" /><circle cx={sx(m)} cy={sy(140)} r={3.5} fill={RED} /></g>)}<text x={sx(0.6)} y={sy(134)} fontSize={9.5} fill={RED}>rituximab day 0 and 14</text><text x={sx(tp.months) - 4} y={sy(70)} fontSize={9.5} textAnchor="end" fill="currentColor">{`about ${(tp.total / 1000).toFixed(1)} g in all`}</text></g>}
           </Plot>
         </div>
       </div>

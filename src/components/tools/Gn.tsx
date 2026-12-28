@@ -484,7 +484,7 @@ function ScaleReader() {
       <div className="grid gap-4 md:grid-cols-2">
         <div className="min-w-0 space-y-2">
           <ScaleArt f={f} /><PalmArt palms={f.palms} /><ToneBar />
-          <Segmented label="Scale" value={f.scale} onChange={set('scale')} options={[{ v: 'fine', l: 'Fine, gray-white' }, { v: 'brown', l: 'Large, dark, stuck on' }, { v: 'plate', l: 'Big plates' }, { v: 'redfine', l: 'Fine on red skin' }, { v: 'warty', l: 'Warty ridges' }, { v: 'double', l: 'Rings, double edge' }]} />
+          <Segmented label="Scale" value={f.scale} onChange={set('scale')} options={[{ v: 'fine', l: 'Fine, gray-white' }, { v: 'brown', l: 'Dark, stuck on' }, { v: 'plate', l: 'Big plates' }, { v: 'redfine', l: 'Fine on red skin' }, { v: 'warty', l: 'Warty ridges' }, { v: 'double', l: 'Rings, double edge' }]} />
           <Segmented label="Creases" value={f.folds} onChange={set('folds')} options={[{ v: 'spared', l: 'Clear' }, { v: 'involved', l: 'Involved' }]} />
           <Segmented label="Palms" value={f.palms} onChange={set('palms')} options={[{ v: 'normal', l: 'Normal' }, { v: 'lines', l: 'Too many lines' }, { v: 'thick', l: 'Thick' }]} />
         </div>

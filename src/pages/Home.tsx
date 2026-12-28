@@ -10,7 +10,20 @@ import { Card } from '@/components/ui/Card';
 import { Ring } from '@/components/ui/Ring';
 import { TopicIcon } from '@/components/ui/TopicIcon';
 
-const CHANGED: string[] = [];
+const CHANGED: string[] = [
+  'Stevens-Johnson syndrome is measured by detached and detachable skin only: under 10% is SJS, 10 to 30% overlap, over 30% TEN. The old app counted all red skin and called 12% and 18% SJS.',
+  'Mouth sores do not separate erythema multiforme from Stevens-Johnson syndrome. The kind of lesion, where it sits and how much skin comes off do.',
+  'The ABCDE of melanoma was never a score. The old app counted the letters; many melanomas in children, on palms and soles, and without pigment light up few of them.',
+  'Psoriasis itches in 60 to 90% of patients, and it does live in the folds. The old app taught the opposite.',
+  'Burn fluid now starts at 2 mL/kg for each percent in adults and 3 in children, not 4, and the urine decides from there.',
+  'Measles lost its elimination status in the United States: 9,210 cases and 22 deaths by December 17, 2026.',
+  'New pills in 2026: icotrokinra for psoriasis from age 12, upadacitinib for vitiligo from 12, baricitinib for alopecia areata from 12.',
+  'Urticaria that antihistamines do not hold: dupilumab and remibrutinib joined omalizumab in 2025.',
+  'Melanoma in a node you can feel: drug before the knife. Two doses of ipilimumab and nivolumab, then surgery, cut events from 44 to 23% at 2 years against surgery first.',
+  'A penicillin label after a mild childhood rash: an oral dose under watch, with no skin test first. Most children lose the label.',
+  'Pressure injury: turn every 2 or 3 hours, and look for stage 1 on dark skin by color shift, warmth and firmness, because blanching is hard to see.',
+  'Lyme and Rocky Mountain spotted fever: doxycycline at any age, also under 8 years.',
+];
 
 export default function Home() {
   const p = useProgress();
@@ -26,7 +39,7 @@ export default function Home() {
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <h1 className="text-3xl font-bold tracking-tight">Derm Master</h1>
-            <p className="mt-2 max-w-xl text-muted-foreground">Obstetrics and gynecology from the first positive test to menopause: date a pregnancy, plot two hCGs against the normal rise, generate a fetal heart rate tracing and name its category, turn a fetal head through the pelvis, run a hemorrhage minute by minute, close a placenta and watch the Dopplers change, stage a prolapse, read a wet mount, build an ovarian mass and score it, and match a contraceptive to the person in front of you. Every fact links to its source.</p>
+            <p className="mt-2 max-w-xl text-muted-foreground">Dermatology for newborns, children and adults, on skin of every color: build a lesion and hear its name, see one rash on six skin tones, look down a generated dermatoscope and microscope, run a rash through its days, paint a burn or an eczema and read the score, split a blister at its molecule, follow a mole to its stage, and leave each page with a drug, a dose and a date. Every fact links to its source.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link to={`/learn/${next.id}`} className="inline-flex items-center gap-1 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">{overall > 0 ? 'Continue' : 'Start'}: {next.name} <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/practice" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Quiz me</Link>

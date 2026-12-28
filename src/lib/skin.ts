@@ -27,7 +27,8 @@ export function lesionColor(tone: number, hue: Hue, k = 0.75) {
 
 /** Seeded random numbers in [0, 1). */
 export function rng(seed: number) {
-  let s = (Math.floor(Math.abs(seed)) % 2147483646) + 1;
+  // scramble first: with a plain start, small seeds all give a first number near zero
+  let s = ((Math.imul((Math.floor(Math.abs(seed)) >>> 0) + 1, 2654435761) >>> 0) % 2147483646) + 1;
   return () => { s = (s * 48271) % 2147483647; return (s - 1) / 2147483646; };
 }
 

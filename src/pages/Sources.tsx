@@ -18,7 +18,7 @@ export default function Sources() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Sources and how they were checked</h1>
-        <p className="mt-1 text-muted-foreground">Definitions, thresholds, doses, screening intervals, test performance and trial results were checked in December 2026 against the guideline, label, regulation or paper they come from: ACOG, SMFM, CDC, USPSTF, FDA, WHO, FIGO, RCOG, NICE, ISUOG, ASRM, ESHRE, ASCCP, AAP and AUA documents and the original trials. Many ACOG bulletins are closed: their numbers were confirmed in their open summaries, in other societies&apos; open documents or in reviews that restate them, and are written here in our own words. Every fact links to its source. An asterisk marks one of the {partial} sources read only as an abstract, a summary or a secondary quote.</p>
+        <p className="mt-1 text-muted-foreground">Definitions, scores, doses, label ages, frequencies and trial results were checked in December 2026 against the guideline, label or paper they come from: AAD, AAP, CDC, FDA, WHO, EADV, NICE, AHA, IDSA, ACR and American Burn Association documents and the original trials. Some guidelines and the Red Book are closed: their numbers were confirmed in open documents that state them, and are written here in our own words. Every drawing is original; no clinical photograph is copied. An asterisk marks one of the {partial} sources read only as an abstract, a summary or a secondary quote.</p>
       </div>
       <section className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4">
         <h2 className="font-semibold">Not confirmed in full text</h2>
@@ -28,10 +28,9 @@ export default function Sources() {
         <h2 className="font-semibold">Not covered here</h2>
         <ul className="mt-2 space-y-1.5">
           {NOTES.map((n) => <li key={n.id}>{n.name}: guideline links only, on <Link to={`/learn/${n.id}`} className="font-medium text-primary hover:underline">its own page</Link>.</li>)}
-          <li>Three interactive tools for polycystic ovary syndrome: a diagnosis engine, an insulin and androgen loop, and a hirsutism score. An automatic safety check stopped them while they were being built, and they were left out rather than built another way. The topic itself, with its criteria, tests and treatment, is complete.</li>
-          <li>A published pharmacokinetic model of magnesium: a safety check stopped the reading of two papers, so the magnesium tool draws a simple model tied to the label and the guideline levels, and says so.</li>
-          <li>The FSH cut-off for ovarian insufficiency in the cycle panel reader, and a source for the 50% line between submucous and subserous fibroid types: a safety check stopped both look-ups. The first is taught under Amenorrhea, the second is given as general knowledge.</li>
-          <li>State law beyond Florida, and costs.</li>
+          <li>Clinical photographs. The pictures here are drawings generated from descriptions; learn the real look beside them from an atlas such as DermNet.</li>
+          <li>Cosmetic procedures, wound surgery beyond a simple excision, and costs.</li>
+          <li>Several curves and ranking bars are teaching models, not patient data. Each tool that uses one says so.</li>
           {Object.values(ELSEWHERE).map((e) => <li key={e.text}>{e.text} {e.links.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">{l.label}</a>)}</li>)}
         </ul>
       </section>

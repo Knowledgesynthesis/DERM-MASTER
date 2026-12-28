@@ -2,7 +2,7 @@ import type { SelfTest } from './types';
 
 export const clamp = (v: number, a: number, b: number) => (Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : a);
 const r1 = (v: number) => Math.round(v * 10) / 10;
-function rand(seed: number) { let s = (Math.floor(Math.abs(seed)) % 2147483646) + 1; return () => { s = (s * 48271) % 2147483647; return (s - 1) / 2147483646; }; }
+function rand(seed: number) { let s = ((Math.imul((Math.floor(Math.abs(seed)) >>> 0) + 1, 2654435761) >>> 0) % 2147483646) + 1; return () => { s = (s * 48271) % 2147483647; return (s - 1) / 2147483646; }; }
 
 /* ───────────── PASI, BSA, DLQI ───────────── */
 export type PasiRegion = 'head' | 'arms' | 'trunk' | 'legs';

@@ -1,26 +1,25 @@
-# OB/GYN Master
+# Derm Master
 
-Obstetrics and gynecology from the first positive test to menopause, built for residents, students, midwives, nurses, and family, emergency and pediatric physicians. Every threshold, dose, criterion and rate was checked in December 2026 against the guideline, label, regulation or trial it comes from, and every fact on the site links to its source.
+Dermatology for newborns, children and adults, on skin of every color, built for residents, students, nurses, and pediatric, family, emergency and internal medicine physicians. Every definition, dose, score, label age and trial result was checked in December 2026 against the guideline, label or paper it comes from, and every fact on the site links to its source.
 
-Live: https://obgyn-master.vercel.app
+Live: https://derm-master.vercel.app
 
 ## What is in it
 
-62 topics in 13 groups, 198 interactive tools, 430 board-style questions, 124 branching cases and 615 flashcards, over 1,065 sources.
+77 topics in 10 groups, 229 interactive tools, 530 board-style questions, 154 branching cases and 769 flashcards, over 1,300 sources.
 
-- **Prenatal care**: normal laboratory ranges by week, a dating engine that decides which date wins, visits and vaccines, cell-free DNA with its real predictive value, and an exposure clock against organ windows.
-- **Early pregnancy**: hCG trends against the lowest normal rise, a schematic early scan, methotrexate planning, pregnancy loss, abortion care, and molar pregnancy with the FIGO score.
-- **Maternal disease**: a hypertension diagnosis engine, a severe-pressure drill, magnesium, diabetes, cholestasis, heart disease, clots, thyroid, epilepsy, and infections from mother to newborn.
-- **The fetus**: a fetal heart rate tracing generator with live NICHD categories and endless practice strips, a Doppler generator, growth, biophysical profile and twins.
-- **Preterm birth and hemorrhage**: the cervix by ultrasound, ruptured membranes, steroids, a delivery-timing engine, previa and accreta, abruption, and a minute-by-minute hemorrhage simulator.
-- **Labor and birth**: the cardinal movements, the labor curve, induction, operative and cesarean birth, shoulder dystocia and tears.
-- **After birth**: breastfeeding, mood disorders, fever and sepsis.
-- **Contraception**: eligibility by condition, missed pills, emergency contraception and long-acting methods.
-- **Bleeding, pain and infection**: the cycle, PALM-COEIN, fibroids, endometriosis, a wet mount bench, STIs, PID and torsion.
-- **Hormones and fertility**: amenorrhea, infertility and IVF, menopause with absolute risks.
-- **Children and adolescents**: puberty, duct anomalies, sex development and teenage bleeding.
-- **Screening and cancer**: cervix, uterus, ovary and breast.
-- **Pelvic floor, surgery and well care**: POP-Q, bladder simulation, the ureter, complications by day, and the well-woman visit.
+- **Reading and treating skin**: a lesion builder that names what you draw, one rash on six skin tones, a body atlas, a generated microscope, steroid and fingertip planners, a map of every biologic target, light, and small surgery.
+- **Emergencies**: the sick patient with a rash, purpura with fever, necrotizing infection, toxic shock, burns and erythroderma.
+- **Newborns, birthmarks and genes**: the first 60 days of skin, blisters that cannot wait, diaper rash, hemangiomas through ten years, congenital nevi, neurofibromatosis, epidermolysis bullosa and ichthyosis.
+- **Infections and infestations**: exanthems day by day, Kawasaki disease, bacteria, ticks and syphilis, herpes, warts, fungi, scabies and lice.
+- **Eczema and psoriasis**: EASI and PASI on drawn skin, patch testing, treatment ladders, pityriasis rosea and lichen planus.
+- **Drugs, hives and blisters**: a drug timeline, detached skin counted the right way, DRESS, erythema multiforme, urticaria, angioedema, pemphigus and pemphigoid with immunofluorescence.
+- **Acne and its relatives**: acne, rosacea, perioral dermatitis and hidradenitis suppurativa.
+- **Hair, nails and pigment**: trichoscopy, alopecia areata, scarring hair loss, nails, vitiligo, dark marks and sun rashes.
+- **Skin and the rest of the body**: lupus, dermatomyositis, scleroderma, granulomas, vasculitis, pyoderma gangrenosum, skin clues to internal disease, leg ulcers.
+- **Moles and skin cancer**: a dermoscopy generator, find the ugly duckling, melanoma from first look to treatment, Mohs surgery step by step, and the rare cancers.
+
+All pictures are original drawings generated in the browser. No clinical photograph is used.
 
 ## Running it
 
@@ -37,6 +36,7 @@ npm run build    # type check, content check, then build
 ```
 src/content/domains/*.ts    facts, questions, flashcards, cases and sources, by subject
 src/components/tools/*.tsx  the interactive tools, keyed by the ids topics refer to
+src/components/skin/*.tsx   skin patches, body and face charts and skin sections, on six tones
 src/lib/clinical/*.ts       the pure functions behind them, each with self-tests
 scripts/check-content.ts    the integrity check run before every build
 ```
@@ -45,4 +45,4 @@ Progress is kept in the browser only. The site works offline after the first vis
 
 ## What is not here
 
-An automatic safety check stopped three tools for polycystic ovary syndrome and three source look-ups while the site was being built; the Sources page names them. Items that could not be confirmed in full primary text are listed there too.
+Items that could not be confirmed in full primary text are listed on the Sources page, with what the site leaves out.

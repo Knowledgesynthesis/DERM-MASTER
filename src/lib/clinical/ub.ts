@@ -4,7 +4,7 @@ import type { SelfTest } from './types';
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, Number.isFinite(v) ? v : lo));
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const r2 = (v: number) => Math.round(v * 100) / 100;
-const seq = (seed: number) => { let s = (Math.floor(Math.abs(seed)) % 2147483646) + 1; return () => { s = (s * 48271) % 2147483647; return (s - 1) / 2147483646; }; };
+const seq = (seed: number) => { let s = ((Math.imul((Math.floor(Math.abs(seed)) >>> 0) + 1, 2654435761) >>> 0) % 2147483646) + 1; return () => { s = (s * 48271) % 2147483647; return (s - 1) / 2147483646; }; };
 
 /* ───────────── 1. wheal clock ───────────── */
 export type WhealKind = 'urticaria' | 'multiforme' | 'vasculitis' | 'em';

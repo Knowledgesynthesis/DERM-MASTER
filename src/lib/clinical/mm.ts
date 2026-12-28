@@ -121,7 +121,7 @@ export function depthColor(mm: number): { name: string; hex: string; where: stri
 export type MoleStyle = 'solid' | 'eclipse' | 'cockade' | 'pink' | 'twotone';
 export type OddKind = 'dark' | 'pinkbump' | 'gray' | 'big' | 'tinyblack';
 export interface BackMole { x: number; y: number; r: number; style: MoleStyle; seed: number; odd?: OddKind }
-const gen = (seed: number) => { let s = (Math.floor(Math.abs(Number.isFinite(seed) ? seed : 1)) % 2147483646) + 1; return () => { s = (s * 48271) % 2147483647; return (s - 1) / 2147483646; }; };
+const gen = (seed: number) => { let s = ((Math.imul((Math.floor(Math.abs(Number.isFinite(seed) ? seed : 1)) >>> 0) + 1, 2654435761) >>> 0) % 2147483646) + 1; return () => { s = (s * 48271) % 2147483647; return (s - 1) / 2147483646; }; };
 /** 180 x 130 mm of back, 2 units per mm. One board in five holds no odd mole. */
 export function makeBack(seed: number, count = 26): { moles: BackMole[]; odd: number; styles: MoleStyle[] } {
   const R = gen(seed * 7919 + 13); for (let i = 0; i < 5; i++) R();

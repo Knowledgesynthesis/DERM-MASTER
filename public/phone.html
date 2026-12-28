@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>phone frames</title><style>body{margin:0;display:flex;gap:12px;background:#888;font:12px sans-serif}iframe{border:0;background:#fff;flex:none}</style><body><script>
+const q=new URLSearchParams(location.search);const h=q.get('h')||900,w=(q.get('w')||'360').split(','),y=q.get('y')||0,s=q.get('sel');
+(q.get('p')||'/').split(',').forEach(p=>w.forEach(x=>{const f=document.createElement('iframe');f.width=x;f.height=h;f.src=p;f.title=p+' at '+x;document.body.append(f);
+f.onload=()=>setTimeout(()=>{const d=f.contentDocument;if(s!==null){const c=[...d.querySelectorAll('h3')].find(e=>e.textContent.toLowerCase().includes(s.toLowerCase()));if(c)c.scrollIntoView()}else f.contentWindow.scrollTo(0,+y);
+const o=[...d.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>+x+1&&!e.closest('.overflow-x-auto,svg'));f.title+=' | page width '+d.documentElement.scrollWidth+' | past the edge: '+o.length+' '+(o[0]?o[0].className:'')},1500)}))
+</script>

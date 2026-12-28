@@ -367,9 +367,9 @@ function HZone() {
     <Frame id="h-zone" title="The H zone" sub="Tap where the tumor sits. Site, size and type decide the operation." src={['kc-aafpkc', 'kc-breuninger', 'kc-wolf']}>
       <Presets items={[{ l: '6 mm, wing of nose', v: { r: 'nosetip', o: 'face' as Off, mm: 6, t: 'nodular' as BccType } }, { l: '9 mm, forehead', v: { r: 'forehead', o: 'face' as Off, mm: 9, t: 'nodular' as BccType } }, { l: '15 mm, back', v: { r: 'cheek', o: 'body' as Off, mm: 15, t: 'superficial' as BccType } }]} onPick={(v) => { setR(v.r); setOff(v.o); set({ mm: v.mm, type: v.t }); }} />
       <div className="grid gap-4 md:grid-cols-2">
-        <div><FaceMap title="Risk zones of the face. Darker means higher risk." marks={marks} chosen={off === 'face' ? [r] : []} onPick={(id) => { setR(id); setOff('face'); }} />
+        <div><FaceMap title="Risk zones of the face. The colored area is the H zone." marks={marks} chosen={off === 'face' ? [r] : []} onPick={(id) => { setR(id); setOff('face'); }} />
           <p className="mt-1 text-center text-sm font-medium">{off === 'face' ? FACE_NAME[r] ?? r : { scalpneck: 'scalp or neck', body: 'trunk or limb', acral: 'hand, foot or genital skin', shin: 'shin' }[off]}: zone {zone}</p>
-          <Toggle label="Show the zones" hint="Dark = H zone, pale = M zone" on={show} onChange={setShow} /><ToneBar className="mt-2" /></div>
+          <Toggle label="Show the zones" hint="Colored = H zone, plain skin = M zone" on={show} onChange={setShow} /><ToneBar className="mt-2" /></div>
         <div className="space-y-3">
           <Segmented<Off> label="Or off the face" value={off} onChange={setOff} options={[{ v: 'face', l: 'Face' }, { v: 'scalpneck', l: 'Scalp, neck' }, { v: 'body', l: 'Trunk, limb' }, { v: 'acral', l: 'Hand, foot' }, { v: 'shin', l: 'Shin' }]} />
           <Slider label="Diameter" value={b.mm} min={2} max={40} unit=" mm" onChange={(mm) => set({ mm })} hint={`${ZONE_TXT[zone]}. ${zone === 'H' ? 'High risk at any size.' : `High risk from ${ZONE_LIMIT[zone]} mm.`}`} />
@@ -380,7 +380,7 @@ function HZone() {
       </div>
       <div className="mt-4 grid items-center gap-3 sm:grid-cols-2"><div className="space-y-2"><Slider label="Cut this far beyond the edge" value={m} min={2} max={5} step={0.5} unit=" mm" onChange={setM} /><Stat label={`Tumor still at the edge${fib ? ' (scar-forming type, 10 to 20 mm)' : ' (up to 10 mm)'}`} value={`${left.toFixed(0)}%`} tone={left > 15 ? RED : left > 8 ? AMBER : GREEN} /></div>
         <Plot w={340} h={160} x={[2, 5]} y={[0, 50]} xTicks={[2, 3, 4, 5]} yTicks={[0, 25, 50]} xLabel="margin, mm" yLabel="tumor left, %" title="Tumor left at the margin by width, Breuninger 1991">{(sx, sy) => <><path d={pathOf([2, 3, 5].map((x) => [x, tumorLeft(x, false)] as [number, number]), sx, sy)} fill="none" stroke={GREEN} strokeWidth={fib ? 1.5 : 3} /><path d={pathOf([2, 3, 5].map((x) => [x, tumorLeft(x, true)] as [number, number]), sx, sy)} fill="none" stroke={RED} strokeWidth={fib ? 3 : 1.5} strokeDasharray="6 3" /><circle cx={sx(m)} cy={sy(left)} r={5} fill={fib ? RED : GREEN} stroke="#fff" /></>}</Plot></div>
-      <p className="text-xs text-muted-foreground">Solid green: tumors up to 10 mm. Dashed red: scar-forming tumors of 10 to 20 mm. Measured at 2, 3 and 5 mm in 2,016 tumors; straight lines between.</p>
+      <p className="text-xs text-muted-foreground">Solid green: tumors up to 10 mm. Dashed red: scar-forming tumors of 10 to 20 mm. Measured at 2, 3 and 5 mm in 2,016 tumors; straight lines between. The 95% figure for 4 mm comes from another study, which took only sharp tumors.</p>
     </Frame>
   );
 }

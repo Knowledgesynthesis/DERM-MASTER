@@ -1,53 +1,47 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import { useEffect } from 'react'
-import { useThemeStore } from './store/themeStore'
-import Layout from './components/Layout'
-import Home from './pages/Home'
-import SJSTENModule from './pages/modules/SJSTENModule'
-import ErythemaMultiformeModule from './pages/modules/ErythemaMultiformeModule'
-import BlisteringDisordersModule from './pages/modules/BlisteringDisordersModule'
-import ErythemaNodosumModule from './pages/modules/ErythemaNodosumModule'
-import EczemaPsoriasisModule from './pages/modules/EczemaPsoriasisModule'
-import MelanomaModule from './pages/modules/MelanomaModule'
-import Cases from './pages/Cases'
-import Assessment from './pages/Assessment'
-import Glossary from './pages/Glossary'
-import Settings from './pages/Settings'
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Shell } from '@/components/layout/Shell';
+import Home from '@/pages/Home';
 
-function App() {
-  const { theme, initializeTheme } = useThemeStore()
+const Learn = lazy(() => import('@/pages/Learn'));
+const LearnTopic = lazy(() => import('@/pages/LearnTopic'));
+const Cases = lazy(() => import('@/pages/Cases'));
+const CasePage = lazy(() => import('@/pages/CasePage'));
+const Practice = lazy(() => import('@/pages/Practice'));
+const Flashcards = lazy(() => import('@/pages/Flashcards'));
+const Formulas = lazy(() => import('@/pages/Formulas'));
+const Sources = lazy(() => import('@/pages/Sources'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
 
-  useEffect(() => {
-    initializeTheme()
-  }, [initializeTheme])
+const OLD: [string, string][] = [
+  ['/sjs-ten', '/learn/sjs-ten'], ['/erythema-multiforme', '/learn/em-rime'], ['/blistering-disorders', '/learn/pemphigus'], ['/bullae', '/learn/pemphigus'], ['/erythema-nodosum', '/learn/granulomas-nodosum'],
+  ['/eczema-psoriasis', '/learn/psoriasis'], ['/melanoma', '/learn/melanoma'], ['/assessment', '/practice'], ['/glossary', '/flashcards'], ['/settings', '/sources'],
+];
 
-  useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
-  }, [theme])
-
+export default function App() {
   return (
-    <Router>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/sjs-ten" element={<SJSTENModule />} />
-          <Route path="/erythema-multiforme" element={<ErythemaMultiformeModule />} />
-          <Route path="/blistering-disorders" element={<BlisteringDisordersModule />} />
-          <Route path="/erythema-nodosum" element={<ErythemaNodosumModule />} />
-          <Route path="/eczema-psoriasis" element={<EczemaPsoriasisModule />} />
-          <Route path="/melanoma" element={<MelanomaModule />} />
-          <Route path="/cases" element={<Cases />} />
-          <Route path="/assessment" element={<Assessment />} />
-          <Route path="/glossary" element={<Glossary />} />
-          <Route path="/settings" element={<Settings />} />
-        </Routes>
-      </Layout>
-    </Router>
-  )
+    <BrowserRouter>
+      <Shell>
+        <Suspense fallback={<div className="py-20 text-center text-muted-foreground">Loading…</div>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/learn" element={<Learn />} />
+            <Route path="/learn/:id" element={<LearnTopic />} />
+            <Route path="/cases" element={<Cases />} />
+            <Route path="/cases/:id" element={<CasePage />} />
+            <Route path="/practice" element={<Practice />} />
+            <Route path="/flashcards" element={<Flashcards />} />
+            <Route path="/formulas" element={<Formulas />} />
+            <Route path="/sources" element={<Sources />} />
+            {/* links from the first version of the app */}
+            {OLD.flatMap(([from, to]) => [
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />,
+              <Route key={from + '/*'} path={from + '/*'} element={<Navigate to={to} replace />} />,
+            ])}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </Shell>
+    </BrowserRouter>
+  );
 }
-
-export default App

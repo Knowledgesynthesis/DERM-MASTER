@@ -327,7 +327,7 @@ function AdOrElse() {
         {red.length > 0 && <Verdict tone="stop" title={`Do not call this eczema yet: ${red.map((r) => r.m.name.toLowerCase()).join(', ')}`}>Work it up now. The next step stands beside the name below.</Verdict>}
         {any && rank.filter((r) => r.score > 0).slice(0, 4).map((r, i) => (
           <div key={r.m.id} className={cn('rounded-xl border p-3', i === 0 && 'border-primary')}>
-            <div className="flex items-baseline justify-between gap-2"><span className="font-semibold">{i + 1}. {r.m.name}</span><span className="text-xs text-muted-foreground">{r.score} points</span></div>
+            <div className="flex items-baseline justify-between gap-2"><span className="font-semibold">{i + 1}. {r.m.name}</span><span className="text-xs text-muted-foreground">{r.score} {r.score === 1 ? 'point' : 'points'}</span></div>
             <div className="mt-1 h-2 rounded-full bg-muted"><div className="h-2 rounded-full" style={{ width: `${(r.score / max) * 100}%`, background: r.m.red ? RED : BLUE }} /></div>
             <div className="mt-1 text-xs text-muted-foreground">For: {r.hits.map(label).join('; ')}{r.misses.length > 0 ? `. Against: ${r.misses.map(label).join('; ')}` : ''}.</div>
             {i < 2 && <div className="mt-1"><FactBody body={r.m.next} /></div>}

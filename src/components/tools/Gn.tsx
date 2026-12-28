@@ -533,7 +533,7 @@ function CollodionCare() {
             {Array.from({ length: Math.round(clamp(c.hum - 25, 0, 70) * 0.8) }, (_, i) => <circle key={i} cx={24 + ((i * 53.7) % 292)} cy={28 + ((i * 31.3) % 124)} r={1.5} fill="hsl(200 80% 62%)" opacity={0.55} />)}
             <text x={24} y={15} fontSize={10} fill="currentColor">{`${c.hum}% humidity, ${c.temp} °C, day ${c.day}`}</text>
           </svg>
-          <div className="grid grid-cols-3 gap-2"><Stat label="Sodium at 24 h" value={`${Math.round(r.na)}`} tone={naT} /><Stat label="Temperature" value={`${r.temp.toFixed(1)} °C`} tone={ink ?? GREEN} /><Stat label="Weight" value={`${Math.abs(r.weight) < 0.05 ? '0.0' : r.weight.toFixed(1)}%`} tone={r.weight < -5 ? RED : undefined} /></div>
+          <div className="grid grid-cols-3 gap-2"><Stat label="Sodium at 24 h" value={`${Math.round(r.na)}`} tone={naT} /><Stat label="Temp." value={`${r.temp.toFixed(1)} °C`} tone={ink ?? GREEN} /><Stat label="Weight" value={`${Math.abs(r.weight) < 0.05 ? '0.0' : r.weight.toFixed(1)}%`} tone={r.weight < -5 ? RED : undefined} /></div>
           <Plot h={170} x={[0, 24]} y={[135, 165]} xTicks={[0, 6, 12, 18, 24]} yTicks={[135, 145, 155, 165]} xLabel="Hours" yLabel="Sodium, mEq/L" title="Sodium over 24 hours in the model">{(sx, sy) => <g><rect x={sx(0)} y={sy(145)} width={sx(24) - sx(0)} height={sy(135) - sy(145)} fill={GREEN} opacity={0.12} /><path d={pathOf(r.pts.map((p): [number, number] => [p.h, clamp(p.na, 135, 165)]), sx, sy)} fill="none" stroke={naT} strokeWidth={2.6} /></g>}</Plot>
           <ToneBar />
         </div>

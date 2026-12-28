@@ -616,7 +616,7 @@ function PatchTestLab() {
                   {!on && g === '?' && <circle cx={x} cy={y} r={8} fill={lesionColor(tone, hue, 0.25)} />}
                   {!on && g === 'IR' && <><circle cx={x} cy={y} r={8.5} fill={lesionColor(tone, hue, 0.35)} />{[[-3, -3], [3, -2], [0, 3], [-4, 2], [4, 4]].map(([dx, dy]) => <circle key={`${dx}${dy}`} cx={x + dx} cy={y + dy} r={1.1} fill="#f2e6b0" />)}</>}
                   {!on && pos && <><circle cx={x + 0.8} cy={y + 1.2} r={g === '+' ? 9 : 11.5} fill="#000" opacity={0.2} /><circle cx={x} cy={y} r={g === '+' ? 9 : 11.5} fill={lesionColor(tone, hue, g === '+' ? 0.5 : 0.72)} />{g !== '+' && [[-4, -3], [3, -4], [0, 2], [5, 3], [-5, 4]].map(([dx, dy]) => <circle key={`${dx}${dy}`} cx={x + dx} cy={y + dy} r={1.7} fill="#fff3d2" opacity={0.9} />)}</>}
-                  <text x={x - 12} y={y - 7} fontSize={6} fill={on ? '#555' : tone > 3 ? '#f3e3d6' : '#4b3226'} opacity={0.85}>{i + 1}</text>
+                  <text x={x - 12} y={y - 7} fontSize={9} fill={on ? '#555' : tone > 3 ? '#f3e3d6' : '#4b3226'} opacity={0.85}>{i + 1}</text>
                 </g>
               ); })}
           </svg>

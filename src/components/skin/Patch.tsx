@@ -2,6 +2,7 @@
 import { useId, useMemo, type ReactNode } from 'react';
 import { TONES, blob, clampTone, lesionColor, mix, rng, type Hue } from '@/lib/skin';
 import { useProgress } from '@/store/progress';
+import { useLabelScale } from '@/lib/svgScale';
 import { cn } from '@/lib/utils';
 
 export type LesionKind =
@@ -132,8 +133,9 @@ export function SkinPatch({ lesions, title, tone, w = 240, h = 160, site = 'skin
   const base = site === 'mucosa' ? mix('#d98585', t.base, T > 3 ? 0.45 : 0.15) : site === 'palm' ? mix(t.base, '#f2cdb6', 0.15 + T * 0.09) : t.base;
   const hairs = useMemo(() => { if (site !== 'scalp') return []; const R = rng(11); return Array.from({ length: 150 }, () => ({ x: R() * w, y: R() * h, a: -70 + R() * 30, l: 9 + R() * 8 })); }, [site, w, h]);
   const nice = mm ? [1, 2, 5, 10, 20, 50, 100].filter((v) => v <= mm / 2.5).pop() ?? 1 : 0;
+  const [ref, k] = useLabelScale(w); const len = mm ? (nice / mm) * w : 0;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={cn('h-auto w-full rounded-xl', className)} role="img" aria-label={title}>
+    <svg ref={ref} viewBox={`0 0 ${w} ${h}`} className={cn('h-auto w-full rounded-xl', className)} role="img" aria-label={title}>
       <title>{title}</title>
       <defs>
         <radialGradient id={`${g}hi`} cx="0.33" cy="0.28" r="0.6"><stop offset="0" stopColor="#fff" stopOpacity="0.6" /><stop offset="0.5" stopColor="#fff" stopOpacity="0.12" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
@@ -149,7 +151,7 @@ export function SkinPatch({ lesions, title, tone, w = 240, h = 160, site = 'skin
       {lesions.map((l, i) => <LesionMark key={i} l={l} tone={T} g={g} i={i} />)}
       {hairs.map((q, i) => <path key={i} d={`M${q.x.toFixed(1)},${q.y.toFixed(1)} l${(Math.cos((q.a * Math.PI) / 180) * q.l).toFixed(1)},${(Math.sin((q.a * Math.PI) / 180) * q.l).toFixed(1)}`} stroke="#1d1310" strokeWidth={0.8} opacity={0.8} />)}
       {children}
-      {mm && nice > 0 && <g><rect x={6} y={h - 17} width={(nice / mm) * w + 44} height={13} rx={3} fill="#000" opacity={0.45} /><path d={`M10,${h - 13} v5 h${(nice / mm) * w} v-5`} stroke="#fff" fill="none" strokeWidth={1} /><text x={14 + (nice / mm) * w} y={h - 7} fontSize={8} fill="#fff">{`${nice} mm`}</text></g>}
+      {mm && nice > 0 && <g><rect x={6} y={h - 9 - 8 * k} width={len + 12 + 32 * k} height={5 + 8 * k} rx={3} fill="#000" opacity={0.45} /><path d={`M10,${h - 13} v5 h${len} v-5`} stroke="#fff" fill="none" strokeWidth={k} /><text x={14 + len} y={h - 7} fontSize={8 * k} fill="#fff">{`${nice} mm`}</text></g>}
     </svg>
   );
 }

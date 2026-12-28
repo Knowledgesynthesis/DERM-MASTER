@@ -27,9 +27,9 @@ export function ihState(weeks: number, type: IhType, start: number | null, month
   }
   const g = growthFraction(weeks, type);
   if (inv > 0) return { size: 1 - 0.18 * inv, bulk: 1 - inv, gray: inv, fatty: 1, treated: false, done: inv >= 1, phase: inv >= 1 ? 'involuted' : 'involution', note: inv >= 1 ? 'Shrinking is over. What you see now stays: vessels, loose or thin skin, fatty tissue.' : 'Gray islands spread from the middle and the lump softens.' };
-  if (weeks < 2) return { size: Math.max(0.25, g), bulk: g * 0.5, gray: 0, fatty: 0, treated: false, done: false, phase: 'precursor', note: 'A pale patch, fine vessels or a bruise-like spot. 65% have one at birth.' };
-  if (weeks < 22 + (type === 'deep' ? 6 : 0)) return { size: Math.max(0.25, Math.sqrt(g)), bulk: g, gray: 0, fatty: 0, treated: false, done: false, phase: 'growth', note: weeks < 5 ? 'The change starts now. This is the week to be seen.' : weeks <= 8 ? 'Fastest growth: 5.5 to 7.5 weeks.' : 'Most growth is over by 5 months. Ulcers come around month 4.' };
-  return { size: 1, bulk: 1, gray: 0, fatty: 0, treated: false, done: false, phase: 'plateau', note: 'Full size, quiet, until about the first birthday.' };
+  if (weeks < 2) return { size: Math.max(0.25, g), bulk: g, gray: 0, fatty: 0, treated: false, done: false, phase: 'precursor', note: 'A pale patch, fine vessels or a bruise-like spot. 65% have one at birth.' };
+  if (weeks < 22 + (type === 'deep' ? 6 : 0)) return { size: Math.max(0.25, g), bulk: g, gray: 0, fatty: 0, treated: false, done: false, phase: 'growth', note: weeks < 5 ? 'The change starts now. This is the week to be seen.' : weeks <= 8 ? 'Fastest growth: 5.5 to 7.5 weeks.' : 'Most growth is over by 5 months. Ulcers come around month 4.' };
+  return { size: 1, bulk: g, gray: 0, fatty: 0, treated: false, done: false, phase: 'plateau', note: 'Full size, quiet, until about the first birthday.' };
 }
 
 /* ───────── hemangioma risk ───────── */

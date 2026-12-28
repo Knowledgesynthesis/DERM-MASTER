@@ -258,7 +258,7 @@ function JointScreen() {
       <div className="mt-4 rounded-xl border p-3">
         <div className="mb-2 font-semibold">The rheumatologist's rule (CASPAR)</div>
         <div className="grid gap-1.5 sm:grid-cols-2">{([['joint', 'Inflamed joint, spine or tendon insertion (must be there)'], ['current', 'Psoriasis now: 2 points'], ['past', 'Psoriasis in the past: 1'], ['family', 'Psoriasis in a close relative: 1'], ['nail', 'Nail pits or lifting: 1'], ['dactylitis', 'Dactylitis, now or before: 1'], ['rfNeg', 'Rheumatoid factor negative: 1'], ['bone', 'New bone beside a joint on X-ray: 1']] as [keyof Caspar, string][]).map(([k, l]) => <Toggle key={k} label={l} on={c[k]} onChange={(v) => setC({ ...c, [k]: v })} />)}</div>
-        <p className="mt-2 text-sm" aria-live="polite"><b>{cs.pts} points.</b> {cs.met ? 'Criteria met: joint disease plus 3 or more (sensitivity 91.4%, specificity 98.7%).' : c.joint ? 'Not met yet: 3 points needed.' : 'Not met: without an inflamed joint, spine or insertion the points do not count.'} Only the strongest of the three skin items counts.</p>
+        <p className="mt-2 text-sm" aria-live="polite"><b>{cs.pts} {cs.pts === 1 ? 'point' : 'points'}.</b> {cs.met ? 'Criteria met: joint disease plus 3 or more (sensitivity 91.4%, specificity 98.7%).' : c.joint ? 'Not met yet: 3 points needed.' : 'Not met: without an inflamed joint, spine or insertion the points do not count.'} Only the strongest of the three skin items counts.</p>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">Up to 30% of adults with plaque psoriasis get arthritis, typically 10 to 11 years after the skin. Reports in children run from about 1% to 41%, so ask them too: limp, stiff mornings, one fat toe.</p>
     </Frame>
@@ -507,7 +507,7 @@ function PapulosquamousFinder() {
         <div className="min-w-0 space-y-2" aria-live="polite">
           {!known ? <p className="rounded-xl border-2 border-dashed p-6 text-center text-sm text-muted-foreground">Mark at least one finding.</p> : <>
             <PsqArt id={a.id} /><p className="text-sm"><b>{a.name}.</b> {PSQ_LOOK[a.id][T > 2 ? 'dark' : 'light']}</p>
-            {r.slice(0, 4).filter((x) => x.score > 0).map((x) => <div key={x.id} className="text-sm"><div className="flex justify-between"><span className="font-medium">{x.name}</span><span className="tabular-nums text-xs">{x.score} points</span></div><div className="h-2 rounded bg-muted"><div className="h-2 rounded" style={{ width: `${clamp((x.score / max) * 100, 0, 100)}%`, background: x.id === a.id ? GREEN : BLUE }} /></div><p className="text-xs text-muted-foreground">For: {x.hits.join('; ') || 'nothing'}.{x.against.length > 0 && ` Against: ${x.against.join('; ')}.`}</p></div>)}
+            {r.slice(0, 4).filter((x) => x.score > 0).map((x) => <div key={x.id} className="text-sm"><div className="flex justify-between"><span className="font-medium">{x.name}</span><span className="tabular-nums text-xs">{x.score} {x.score === 1 ? 'point' : 'points'}</span></div><div className="h-2 rounded bg-muted"><div className="h-2 rounded" style={{ width: `${clamp((x.score / max) * 100, 0, 100)}%`, background: x.id === a.id ? GREEN : BLUE }} /></div><p className="text-xs text-muted-foreground">For: {x.hits.join('; ') || 'nothing'}.{x.against.length > 0 && ` Against: ${x.against.join('; ')}.`}</p></div>)}
           </>}
         </div>
       </div>

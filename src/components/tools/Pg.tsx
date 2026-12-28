@@ -181,7 +181,7 @@ function VitiligoPlan() {
           <Verdict tone={r.active ? 'warn' : 'ok'} title={r.title}>{r.active ? 'Any sign of activity means: stop the spread, then bring color back.' : 'Quiet disease: aim for color, judge at 6 months.'}</Verdict>
           {r.lines.map((l) => (
             <div key={l.head} className="flex gap-2 rounded-xl border p-2.5 text-sm" style={{ borderColor: l.kind === 'do' ? GREEN : l.kind === 'no' ? RED : AMBER }}>
-              <span className="h-fit w-14 shrink-0 rounded-md px-1 py-0.5 text-center text-xs font-bold text-white" style={{ background: l.kind === 'do' ? GREEN : l.kind === 'no' ? RED : AMBER }}>{l.kind === 'do' ? 'Do' : l.kind === 'no' ? 'Not' : 'Consider'}</span>
+              <span className="h-fit w-[4.25rem] shrink-0 rounded-md px-1 py-0.5 text-center text-xs font-bold text-white" style={{ background: l.kind === 'do' ? GREEN : l.kind === 'no' ? RED : AMBER }}>{l.kind === 'do' ? 'Do' : l.kind === 'no' ? 'Not' : 'Consider'}</span>
               <span className="min-w-0"><b>{l.head}.</b> {l.body}</span>
             </div>
           ))}

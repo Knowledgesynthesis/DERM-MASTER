@@ -8,7 +8,7 @@ export function Slider({ label, value, min, max, step = 1, unit = '', onChange, 
     <label className="block">
       <span className="flex items-baseline justify-between text-sm">
         <span className="font-medium">{label}</span>
-        <span className="tabular-nums text-base font-semibold">{value}{unit}</span>
+        <span className="shrink-0 whitespace-nowrap pl-2 tabular-nums text-base font-semibold">{value}{value === 1 ? unit.replace(/^( (?:year|week|day|month|hour|minute))s\b/, '$1') : unit}</span>
       </span>
       <input
         type="range"
@@ -58,7 +58,7 @@ export function Segmented<T extends string>({ value, options, onChange, label }:
             role="radio"
             aria-checked={value === o.v}
             onClick={() => onChange(o.v)}
-            className={cn('flex-1 rounded-lg px-2 py-1.5 text-xs font-medium transition sm:text-sm', value === o.v ? 'bg-background shadow' : 'text-muted-foreground hover:text-foreground')}
+            className={cn('flex-1 rounded-lg px-1 py-1.5 text-xs sm:px-2 font-medium transition sm:text-sm', value === o.v ? 'bg-background shadow' : 'text-muted-foreground hover:text-foreground')}
           >
             {o.l}
           </button>

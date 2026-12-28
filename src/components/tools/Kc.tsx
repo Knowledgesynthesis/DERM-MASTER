@@ -362,7 +362,7 @@ const TYPES: { v: BccType; l: string }[] = [{ v: 'nodular', l: 'Nodular' }, { v:
 function HZone() {
   const [r, setR] = useState('cheek'); const [off, setOff] = useState<Off>('face'); const [show, setShow] = useState(true); const [b, setB] = useState<Omit<BccIn, 'zone'>>({ mm: 8, type: 'nodular', fuzzy: false, recurrent: false, suppressed: false, radiated: false }); const [m, setM] = useState(4);
   const zone: Zone = off === 'face' ? FACE_ZONE[r] ?? 'M' : OFF_ZONE[off]; const k = bccRisk({ ...b, zone }); const set = (p: Partial<typeof b>) => setB({ ...b, ...p }); const fib = b.type === 'morpheaform' || b.type === 'infiltrative'; const left = tumorLeft(m, fib);
-  const marks = show ? Object.fromEntries(Object.entries(FACE_ZONE).map(([id, z]) => [id, z === 'H' ? 0.75 : 0.18])) : {};
+  const marks = show ? Object.fromEntries(Object.entries(FACE_ZONE).map(([id, z]) => [id, z === 'H' ? 0.85 : 0.01])) : {};
   return (
     <Frame id="h-zone" title="The H zone" sub="Tap where the tumor sits. Site, size and type decide the operation." src={['kc-aafpkc', 'kc-breuninger', 'kc-wolf']}>
       <Presets items={[{ l: '6 mm, wing of nose', v: { r: 'nosetip', o: 'face' as Off, mm: 6, t: 'nodular' as BccType } }, { l: '9 mm, forehead', v: { r: 'forehead', o: 'face' as Off, mm: 9, t: 'nodular' as BccType } }, { l: '15 mm, back', v: { r: 'cheek', o: 'body' as Off, mm: 15, t: 'superficial' as BccType } }]} onPick={(v) => { setR(v.r); setOff(v.o); set({ mm: v.mm, type: v.t }); }} />

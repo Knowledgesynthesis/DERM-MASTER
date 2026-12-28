@@ -465,7 +465,7 @@ function RingFinder() {
             {opts.map((o) => <button key={o} type="button" disabled={!!pick} onClick={() => choose(o)} className={cn('rounded-xl border p-3 text-left text-sm font-medium transition hover:border-primary', pick && o === right.id && 'border-emerald-500 bg-emerald-500/10', pick === o && o !== right.id && 'border-rose-500 bg-rose-500/10')}>{RINGS.find((r) => r.id === o)?.name}</button>)}
           </div>
           {pick && <Verdict tone={pick === right.id ? 'ok' : 'warn'} title={pick === right.id ? `Right: ${right.name}` : `It is ${right.name.toLowerCase()}`}>{right.key}{pick !== right.id && <span className="block">For {(RINGS.find((r) => r.id === pick) ?? right).name.toLowerCase()} the scale would be: {(RINGS.find((r) => r.id === pick) ?? right).scale.toLowerCase()}.</span>}</Verdict>}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-sm"><span className="text-muted-foreground">{sc.ok} of {sc.n} right, {sc.pts} points</span><Button onClick={next} disabled={!pick}>Next ring</Button></div>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm"><span className="text-muted-foreground">{sc.ok} of {sc.n} right, {sc.pts} {sc.pts === 1 ? 'point' : 'points'}</span><Button onClick={next} disabled={!pick}>Next ring</Button></div>
         </>}
       />
     </Frame>

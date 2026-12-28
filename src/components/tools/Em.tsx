@@ -128,7 +128,7 @@ function RashEr() {
   const over = lvl && lvl !== d.level ? (['clinic', 'today', 'now'].indexOf(lvl) < ['clinic', 'today', 'now'].indexOf(d.level) ? 'Too slow. ' : 'Faster than needed. ') : 'Right speed. ';
   return (
     <Frame id="rash-er" title="At the door: how fast, what, and which three things" sub="A new patient every time. Read the vital signs before the skin." src={['em-aafp10', 'em-nice', 'em-sscped']}>
-      <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground"><span>Patient {k + 1} of {DOORS.length} in this shift</span><span>{pts.got} of {pts.of} points</span></div>
+      <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground"><span>Patient {k + 1} of {DOORS.length} in this shift</span><span>{pts.got} of {pts.of} {pts.of === 1 ? 'point' : 'points'}</span></div>
       <div className="grid gap-4 md:grid-cols-[1.25fr_1fr]">
         <div className="min-w-0 space-y-3">
           <div className="rounded-xl border p-3 text-sm"><span className="font-semibold">{d.unit === 'd' ? `${age}-day-old ${d.who}` : `${age}-year-old ${d.who}`}. </span>{d.story}</div>

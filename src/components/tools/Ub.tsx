@@ -390,7 +390,7 @@ function ComplementReader() {
             <title>{rows.map(([k, l]) => `${l} ${cur[k]}%`).join(', ')}</title>
             {rows.map(([k, l], j) => { const x = 22 + j * 70; const val = clamp(cur[k], 0, 200); const hh = val * 0.6; const low = val < 100; return (
               <g key={k}><rect x={x} y={14} width={44} height={122} rx={9} fill="none" stroke="currentColor" strokeOpacity={0.4} /><rect x={x + 2} y={134 - hh} width={40} height={hh} rx={6} fill={low ? RED : GREEN} opacity={0.65} /><text x={x + 22} y={129} fontSize={10} fill="currentColor" textAnchor="middle" fontWeight={700}>{`${Math.round(val)}%`}</text><text x={x + 22} y={150} fontSize={9} fill="currentColor" textAnchor="middle">{l.replace('C1 inhibitor ', '')}</text><text x={x + 22} y={162} fontSize={9} fill={low ? RED : GREEN} textAnchor="middle" fontWeight={700}>{low ? 'LOW' : 'normal'}</text></g>); })}
-            <line x1={10} x2={292} y1={74} y2={74} stroke="currentColor" strokeDasharray="5 3" /><text x={292} y={70} fontSize={8.5} textAnchor="end" fill="currentColor">lower limit</text><text x={127} y={9} fontSize={8.5} textAnchor="middle" fill="currentColor">C1 inhibitor</text>
+            <line x1={10} x2={292} y1={74} y2={74} stroke="currentColor" strokeDasharray="5 3" /><text x={292} y={70} fontSize={8.5} textAnchor="end" fill="currentColor" stroke="hsl(var(--card))" strokeWidth={3} paintOrder="stroke">lower limit</text><text x={127} y={9} fontSize={8.5} textAnchor="middle" fill="currentColor">C1 inhibitor</text>
           </svg>
           {mode === 'free' && <div className="mt-2 space-y-2">{rows.map(([k, l]) => <Slider key={k} label={l} value={Math.round(v[k])} min={0} max={200} step={5} unit="%" onChange={(x) => setV({ ...v, [k]: x })} />)}<Segmented label="Age" value={v.ageY < 1 ? 'i' : 'o'} onChange={(x) => setV({ ...v, ageY: x === 'i' ? 0.3 : 20 })} options={[{ v: 'i', l: 'under 1 year' }, { v: 'o', l: 'older' }]} /></div>}
         </div>
@@ -414,7 +414,7 @@ function Sheet({ tissue, a1, a3, off }: { tissue: Tissue; a1: number; a3: number
   const yOf = (l: number) => 42 + l * 21 - (l < cut && split !== 'none' ? gap : 0); const base = 42 + 6 * 21;
   const wedge = (k: 'd1' | 'd3', a: number, x: number, color: string) => g[k].map((v, l) => <g key={`${k}${l}`}><rect x={x - (v * 13) / 2} y={44 + l * 21} width={Math.max(0.6, v * 13)} height={17} fill={color} opacity={a > 0 ? 0.18 : 0.9} />{a > 0 && v > 0.05 && <path d={`M${x - 5},${48 + l * 21} l10,9 m0,-9 l-10,9`} stroke={RED} strokeWidth={1.3} />}</g>);
   return (
-    <svg viewBox="0 -12 150 208" className={cn('h-auto w-full', off && 'opacity-40')} role="img" aria-label={`${TISSUE[tissue]}: ${split === 'none' ? 'holds' : split === 'top' ? 'tears high, under the surface' : 'tears just above the basal layer'}`}>
+    <div className={cn('min-w-0', off && 'opacity-40')}><svg viewBox="0 -12 156 208" className="h-auto w-full" role="img" aria-label={`${TISSUE[tissue]}: ${split === 'none' ? 'holds' : split === 'top' ? 'tears high, under the surface' : 'tears just above the basal layer'}`}>
       <title>{`${TISSUE[tissue]}: ${split === 'none' ? 'holds' : split === 'top' ? 'high split' : 'low split'}`}</title>
       <text x={48} y={-3} fontSize={9.5} textAnchor="middle" fill="currentColor" fontWeight={700}>{TISSUE[tissue].replace(' of this patient', '')}</text>
       {tissue !== 'mouth' && [0, 1, 2].map((i) => <path key={i} d={`M4,${yOf(0) - 3 - i * 3} q22,-3 44,0 t44,0`} stroke="#c9a08a" strokeWidth={1.6} fill="none" />)}
@@ -427,8 +427,8 @@ function Sheet({ tissue, a1, a3, off }: { tissue: Tissue; a1: number; a3: number
       {wedge('d1', a1, 110, D1)}{wedge('d3', a3, 132, D3)}
       <text x={120} y={38} fontSize={11} textAnchor="end" fill={D1} fontWeight={700}>Dsg1</text><text x={123} y={38} fontSize={11} fill={D3} fontWeight={700}>Dsg3</text>
       <text x={48} y={192} fontSize={9.5} textAnchor="middle" fill={off ? 'currentColor' : split === 'none' ? GREEN : RED} fontWeight={700}>{off ? 'not in this model' : split === 'none' ? 'holds' : split === 'top' ? 'tears high' : 'tears low'}</text>
-      <text x={121} y={184} fontSize={10} textAnchor="middle" fill="currentColor">{`weakest ${Math.min(...ad).toFixed(2)}`}</text><text x={121} y={193} fontSize={10} textAnchor="middle" fill="currentColor">{`needs ${HOLD}`}</text>
-    </svg>
+      </svg>
+    <div className="text-center text-xs text-muted-foreground">weakest {Math.min(...ad).toFixed(2)}, needs {HOLD}</div></div>
   );
 }
 const DSG_SET: Record<string, [boolean, boolean, boolean]> = { 'Healthy': [false, false, false], 'Foliaceus': [true, false, false], 'Vulgaris, mouth only': [false, true, false], 'Vulgaris, mouth and skin': [true, true, false], 'Impetigo toxin': [false, false, true] };
@@ -682,7 +682,7 @@ function DhGluten() {
             {(sx, sy) => <g fill="none" strokeWidth={2.4}>{dap > 0 && <rect x={sx(0)} y={sy(10)} width={sx(stop) - sx(0)} height={5} fill={AMBER} opacity={0.6} />}<path d={pathOf(pts.map((p) => [p.m, p.itch]), sx, sy)} stroke={RED} /><path d={pathOf(pts.map((p) => [p.m, p.gut / 10]), sx, sy)} stroke={GREEN} strokeDasharray="6 3" /><line x1={sx(m)} x2={sx(m)} y1={sy(0)} y2={sy(10)} stroke="currentColor" strokeDasharray="2 3" />{dap > 0 && counts.map((c) => <circle key={c} cx={sx(c)} cy={sy(10) + 11} r={2.4} fill={BLUE} />)}<g stroke="none" fontSize={9.5}><text x={sx(20)} y={sy(8.2)} fill={RED}>itch</text><text x={sx(28)} y={sy(7)} fill={GREEN}>gut healing</text></g></g>}
           </Plot>
           <p className="text-xs text-muted-foreground"><span style={{ color: AMBER }}>Bar</span>: dapsone taken. <span style={{ color: BLUE }}>Dots</span>: blood counts due, weekly for a month, monthly for six months, then twice a year. Curves are a teaching model.</p>
-          <div className="grid grid-cols-3 gap-2"><Stat label="Itch" value={at.itch.toFixed(1)} tone={RED} /><Stat label="Hemoglobin" value={<span>{at.hb.toFixed(1)}<span className="text-xs font-normal"> g/dL</span></span>} tone={at.hb < 11 ? RED : undefined} /><Stat label="Gut healed" value={`${Math.round(at.gut)}%`} tone={GREEN} /></div>
+          <div className="grid grid-cols-3 gap-2"><Stat label="Itch" value={at.itch.toFixed(1)} tone={RED} /><Stat label="Hb" value={<span>{at.hb.toFixed(1)}<span className="text-xs font-normal"> g/dL</span></span>} tone={at.hb < 11 ? RED : undefined} /><Stat label="Gut healed" value={`${Math.round(at.gut)}%`} tone={GREEN} /></div>
           <Verdict tone={msg.tone} title={msg.t}>{msg.b}</Verdict>
           <p className="text-sm"><b>Blue-gray lips, low oximeter reading, no answer to oxygen:</b> methemoglobin from dapsone. Send co-oximetry, stop the drug, methylene blue IV if severe, but never in G6PD deficiency.</p>
         </div>

@@ -17,7 +17,7 @@ export function FaceMap({ marks = {}, hue = 'red', title, onPick, chosen = [], t
         const m = Math.min(1, Math.max(0, marks[id] ?? 0)); const on = chosen.includes(id);
         const base = id === 'vermilion' ? mix('#c46a6a', t.base, T > 3 ? 0.55 : 0.25) : id === 'hairline' ? mix(t.base, '#1d1310', 0.55) : t.base;
         return (
-          <g key={id} fill={m > 0 ? lesionColor(T, hue, 0.35 + 0.65 * m) : base} stroke={on ? 'hsl(var(--primary))' : t.line} strokeWidth={on ? 1.8 : 0.45} strokeLinejoin="round"
+          <g key={id} fill={m > 0 ? lesionColor(T, hue, m < 0.05 ? 0.14 : 0.35 + 0.65 * m) : base} stroke={on ? 'hsl(var(--primary))' : t.line} strokeWidth={on ? 1.8 : 0.45} strokeLinejoin="round"
             {...(onPick ? { role: 'button', tabIndex: 0, 'aria-pressed': on, 'aria-label': `${FACE_NAME[id]}${m > 0 ? ', affected' : ''}`, className: 'cursor-pointer outline-none focus-visible:stroke-[2.5px]', onClick: () => onPick(id), onKeyDown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(id); } } } : {})}>
             <title>{FACE_NAME[id]}</title>
             {paths.map((d, i) => <path key={i} d={d} />)}

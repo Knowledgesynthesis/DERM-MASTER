@@ -1,6 +1,7 @@
 import { BODY_H, BODY_W, REGION_NAME, regions, type Age, type Shape, type View } from '@/lib/body';
 import { TONES, clampTone, lesionColor, type Hue } from '@/lib/skin';
 import { useProgress } from '@/store/progress';
+import { useLabelScale } from '@/lib/svgScale';
 import { cn } from '@/lib/utils';
 
 const draw = (s: Shape, k: number) => {
@@ -16,8 +17,9 @@ export function BodyMap({ marks = {}, age = 'adult', hue = 'red', title, onPick,
   marks?: Record<string, number>; age?: Age; hue?: Hue; title: string; onPick?: (id: string) => void; chosen?: string[]; views?: View[]; tone?: number; className?: string;
 }) {
   const stored = useProgress((s) => s.tone); const T = clampTone(tone ?? stored); const t = TONES[T];
+  const [ref, k] = useLabelScale(BODY_W * views.length);
   return (
-    <svg viewBox={`0 0 ${BODY_W * views.length} ${BODY_H + 12}`} className={cn('mx-auto h-auto w-full max-w-[330px]', className)} role={onPick ? 'group' : 'img'} aria-label={title}>
+    <svg ref={ref} viewBox={`0 0 ${BODY_W * views.length} ${BODY_H + 3 + 9 * k}`} className={cn('mx-auto h-auto w-full max-w-[330px]', className)} role={onPick ? 'group' : 'img'} aria-label={title}>
       <title>{title}</title>
       {views.map((v, i) => (
         <g key={v} transform={`translate(${i * BODY_W} 0)`}>
@@ -31,7 +33,7 @@ export function BodyMap({ marks = {}, age = 'adult', hue = 'red', title, onPick,
               </g>
             );
           })}
-          <text x={BODY_W / 2} y={BODY_H + 9} textAnchor="middle" fontSize={9} className="fill-current text-muted-foreground">{v}</text>
+          <text x={BODY_W / 2} y={BODY_H + 1 + 8 * k} textAnchor="middle" fontSize={9 * k} className="fill-current text-muted-foreground">{v}</text>
         </g>
       ))}
     </svg>

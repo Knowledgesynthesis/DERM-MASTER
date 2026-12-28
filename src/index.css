@@ -102,3 +102,10 @@ input[type='range']:focus-visible { outline: 2px solid hsl(var(--ring)); outline
 @media (min-width: 700px) {
   main svg.w-full[role='img']:not([class*='max-w-']) { max-width: 600px; margin-inline: auto; display: block; }
 }
+
+/* Long medical words must never widen a phone page: grid cells may shrink, and words break with a hyphen. */
+@layer base {
+  main .grid > * { min-width: 0; }
+  main { overflow-wrap: break-word; }
+  main button { hyphens: auto; }
+}

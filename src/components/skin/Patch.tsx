@@ -161,7 +161,7 @@ export function ToneBar({ className }: { className?: string }) {
   const tone = useProgress((s) => s.tone); const set = useProgress((s) => s.setTone);
   return (
     <div className={cn('flex flex-wrap items-center gap-2 text-xs text-muted-foreground', className)} role="radiogroup" aria-label="Skin tone of the drawings">
-      <span>Show on skin that is</span>
+      <span className="w-full sm:w-auto">Show on skin that is</span>
       {TONES.map((t, i) => (
         <button key={t.id} type="button" role="radio" aria-checked={tone === i} aria-label={t.name} title={t.name} onClick={() => set(i)}
           className={cn('h-7 w-7 rounded-full border-2 transition', tone === i ? 'scale-110 border-primary' : 'border-transparent')} style={{ background: t.base }} />

@@ -425,9 +425,9 @@ function Sheet({ tissue, a1, a3, off }: { tissue: Tissue; a1: number; a3: number
           {c < 3 && <><rect x={x + 18.4} y={y + 3} width={3.2} height={clamp(g.d1[l] * (1 - a1) * 5.5, 0, 6)} fill={D1} /><rect x={x + 18.4} y={y + 10} width={3.2} height={clamp(g.d3[l] * (1 - a3) * 5.5, 0, 6)} fill={D3} /></>}</g>); }))}
       <path d={`M3,${base - 1} H93`} stroke="hsl(260 40% 45%)" strokeWidth={2} /><rect x={3} y={base} width={90} height={14} fill="hsl(350 60% 88%)" />
       {wedge('d1', a1, 110, D1)}{wedge('d3', a3, 132, D3)}
-      <text x={110} y={38} fontSize={8} textAnchor="middle" fill={D1} fontWeight={700}>Dsg1</text><text x={132} y={38} fontSize={8} textAnchor="middle" fill={D3} fontWeight={700}>Dsg3</text>
+      <text x={120} y={38} fontSize={11} textAnchor="end" fill={D1} fontWeight={700}>Dsg1</text><text x={123} y={38} fontSize={11} fill={D3} fontWeight={700}>Dsg3</text>
       <text x={48} y={192} fontSize={9.5} textAnchor="middle" fill={off ? 'currentColor' : split === 'none' ? GREEN : RED} fontWeight={700}>{off ? 'not in this model' : split === 'none' ? 'holds' : split === 'top' ? 'tears high' : 'tears low'}</text>
-      <text x={121} y={184} fontSize={7.5} textAnchor="middle" fill="currentColor">{`weakest ${Math.min(...ad).toFixed(2)}`}</text><text x={121} y={193} fontSize={7.5} textAnchor="middle" fill="currentColor">{`needs ${HOLD}`}</text>
+      <text x={121} y={184} fontSize={10} textAnchor="middle" fill="currentColor">{`weakest ${Math.min(...ad).toFixed(2)}`}</text><text x={121} y={193} fontSize={10} textAnchor="middle" fill="currentColor">{`needs ${HOLD}`}</text>
     </svg>
   );
 }

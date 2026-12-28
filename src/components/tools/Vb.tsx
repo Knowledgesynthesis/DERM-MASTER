@@ -92,7 +92,7 @@ function IhSide({ s, type, title }: { s: IhState; type: IhType; title: string })
       <ellipse cx={120} cy={cy} rx={wide} ry={ry} fill="#b3383c" opacity={0.18 + 0.4 * live} />
       {dots.map((d, i) => { const isFat = d.f < fat; const gone = d.f > Math.max(live, 0.12); return isFat ? <circle key={i} cx={d.x} cy={d.y} r={3} fill="#fdf3d4" stroke="#dfc27a" strokeWidth={0.6} /> : gone ? null : <circle key={i} cx={d.x} cy={d.y} r={2.3} fill="#f6b4b0" stroke="#a3242c" strokeWidth={1.1} />; })}
       <path d={`M${lineOf(0)} L${Array.from({ length: 41 }, (_, i) => `${240 - i * 6},${(top(240 - i * 6) + 7).toFixed(1)}`).join(' L')} Z`} fill={mix('#d9a0b4', t.base, 0.55)} stroke={t.line} strokeWidth={0.8} />
-      <g fontSize={8.5} fill="#5a2a30"><text x={5} y={62}>dermis</text><text x={5} y={114}>fat</text></g>
+      <g fontSize={12} fill="#5a2a30"><text x={5} y={64}>dermis</text><text x={5} y={114}>fat</text></g>
     </svg>
   );
 }

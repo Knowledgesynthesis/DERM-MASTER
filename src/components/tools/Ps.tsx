@@ -87,7 +87,7 @@ function PasiLab() {
           <Slider label="Share of this region that is covered" value={cur.area} min={0} max={100} unit="%" onChange={(v) => set({ area: v })} hint={`Area score ${areaBand(cur.area)} (${AREA_TEXT[areaBand(cur.area)]}). The patient's palm with fingers is about 1% of the whole body.`} />
           <div className="rounded-xl bg-muted/60 p-3 text-sm tabular-nums"><b>{R.name}:</b> {R.w} × ({cur.e} + {cur.i} + {cur.d}) × {areaBand(cur.area)} = <b>{pr.toFixed(1)}</b><div className="mt-1 text-xs text-muted-foreground">{PASI_REGIONS.map((q) => `${q.name.toLowerCase()} ${regionPasi(c.s[q.id], q.w).toFixed(1)}`).join(' + ')} = {base.toFixed(1)}</div></div>
           <Slider label="Treatment response" value={c.pct} min={0} max={100} step={5} unit="%" accent={GREEN} onChange={(v) => { setC((x) => ({ ...x, pct: v })); setName(''); }} hint="PASI 75, 90 and 100 mean the score fell by 75, 90 and 100%." />
-          <div className="flex gap-1.5">{[0, 75, 90, 100].map((p) => <Button key={p} variant="outline" onClick={() => { setC((x) => ({ ...x, pct: p })); setName(''); }}>{p === 0 ? 'Before' : `PASI ${p}`}</Button>)}</div>
+          <div className="flex flex-wrap gap-1.5">{[0, 75, 90, 100].map((p) => <Button key={p} variant="outline" onClick={() => { setC((x) => ({ ...x, pct: p })); setName(''); }}>{p === 0 ? 'Before' : `PASI ${p}`}</Button>)}</div>
         </div>
         <div className="min-w-0 space-y-3">
           <SkinPatch lesions={[]} mm={80} title={`Plaque in the region ${R.name.toLowerCase()}: erythema ${cur.e}, thickness ${cur.i}, scale ${cur.d}, after ${c.pct}% improvement, on ${TONES[T].name} skin`}>

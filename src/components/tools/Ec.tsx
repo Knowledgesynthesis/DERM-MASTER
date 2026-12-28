@@ -164,7 +164,7 @@ function BandBar({ value }: { value: number }) {
   return (
     <svg viewBox="0 0 360 54" className="h-auto w-full" role="img" aria-label={`EASI ${value.toFixed(1)}, ${easiBand(value).name}`}>
       <title>{`EASI ${value.toFixed(1)} on the severity scale`}</title>
-      {names.map((n, i) => <g key={n}><rect x={X(stops[i])} y={18} width={X(stops[i + 1]) - X(stops[i])} height={14} fill={BAND_HUE[i + 1]} opacity={easiBand(value).i === i + 1 ? 1 : 0.35} /><text x={(X(stops[i]) + X(stops[i + 1])) / 2} y={47} textAnchor="middle" fontSize={i === 0 ? 7 : 9.5} fill="currentColor">{i === 0 ? '0-1' : n}</text></g>)}
+      {names.map((n, i) => <g key={n}><rect x={X(stops[i])} y={18} width={X(stops[i + 1]) - X(stops[i])} height={14} fill={BAND_HUE[i + 1]} opacity={easiBand(value).i === i + 1 ? 1 : 0.35} /><text x={(X(stops[i]) + X(stops[i + 1])) / 2} y={47} textAnchor="middle" fontSize={i === 0 ? 8.5 : 9.5} fill="currentColor">{i === 0 ? '0-1' : n}</text></g>)}
       {stops.slice(1).map((s) => <text key={s} x={X(s)} y={13} textAnchor="middle" fontSize={8.5} className="text-muted-foreground" fill="currentColor">{s}</text>)}
       <path d={`M${X(value)},34 l-5,-20 h10 Z`} fill="currentColor" />
     </svg>
